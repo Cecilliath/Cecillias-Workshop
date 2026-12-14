@@ -36,7 +36,7 @@ const PhoneMockup: React.FC<{ thumbnailSrc: string; alt: string }> = ({ thumbnai
 export const ProjectCard: React.FC<Props> = ({ project, onSelectProject, layoutVariant = "normal" }) => {
   const { videoRef, hasError, setHasError } = useViewportVideo(0.45);
   const isComposition = layoutVariant === "composition";
-  const isUiUx = project.type === "uiux";
+  const isAcademicPortal = project.id === "uiux-academic-portal";
 
   const getContainerClass = () => {
     if (isComposition) {
@@ -45,7 +45,7 @@ export const ProjectCard: React.FC<Props> = ({ project, onSelectProject, layoutV
       }
       return "aspect-[16/9] lg:aspect-auto flex-1 min-h-0";
     }
-    if (isUiUx) {
+    if (isAcademicPortal) {
       return "aspect-[4/5]";
     }
     if (project.type === "motion") {
@@ -55,14 +55,14 @@ export const ProjectCard: React.FC<Props> = ({ project, onSelectProject, layoutV
   };
 
   const objectPositionClass = project.type === "webtoon" ? "object-center" : "object-center";
-  const isNaturalImageCard = !isComposition && !isUiUx && project.type !== "motion";
+  const isNaturalImageCard = !isComposition && !isAcademicPortal && project.type !== "motion";
   const mediaFitClass = isNaturalImageCard
     ? "w-full h-auto block"
     : `w-full h-full object-cover ${objectPositionClass}`;
   const frameBgClass = project.type === "webtoon" ? "bg-[#111010]" : "bg-beige/15";
 
   const handleClick = () => {
-    if (isUiUx) {
+    if (isAcademicPortal) {
       window.open(FIGMA_PROTOTYPE_URL, "_blank", "noopener,noreferrer");
     } else {
       onSelectProject(project);
@@ -70,7 +70,7 @@ export const ProjectCard: React.FC<Props> = ({ project, onSelectProject, layoutV
   };
 
   // Use local thumbnail for the phone screen
-  const uiuxThumb = isUiUx ? "/uiux/academic-portal-thumb.jpg" : "";
+  const uiuxThumb = isAcademicPortal ? "/uiux/academic-portal-thumb.jpg" : "";
 
   return (
     <motion.article
@@ -80,7 +80,7 @@ export const ProjectCard: React.FC<Props> = ({ project, onSelectProject, layoutV
       onClick={handleClick}
     >
       <div className={`relative w-full ${getContainerClass()} ${frameBgClass} overflow-hidden flex items-center justify-center border border-beige/40 rounded-sm`}>
-        {isUiUx ? (
+        {isAcademicPortal ? (
           /* Phone mockup for UI/UX project */
           <PhoneMockup thumbnailSrc={uiuxThumb} alt={project.title} />
         ) : project.type === "motion" ? (
@@ -126,7 +126,7 @@ export const ProjectCard: React.FC<Props> = ({ project, onSelectProject, layoutV
 
         <div className="absolute inset-0 bg-charcoal/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 pointer-events-none">
           <span className="text-cream text-[11px] font-mono tracking-wider uppercase bg-charcoal/85 backdrop-blur-xs px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">
-            {isUiUx ? "View Figma Prototype" : "View Project"} <FiArrowUpRight className="text-xs" />
+            {isAcademicPortal ? "View Figma Prototype" : "View Project"} <FiArrowUpRight className="text-xs" />
           </span>
         </div>
       </div>

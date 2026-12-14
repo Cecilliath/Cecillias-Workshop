@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { AnimatePresence } from "framer-motion";
 import { FiX, FiArrowLeft, FiExternalLink } from "react-icons/fi";
 import type { ProjectItem } from "../data/projectsData";
+import { SoftwareLogo } from "./SoftwareLogo";
 
 interface Props {
   project: ProjectItem | null;
@@ -150,9 +151,17 @@ export const WebtoonDetailView: React.FC<Props> = ({ project, onClose }) => {
                   <span className="font-medium text-charcoal">{project.role}</span>
                 </div>
                 <span>·</span>
-                <div>
-                  <span className="text-charcoal/40 uppercase">Tools:</span>{" "}
-                  <span className="font-medium text-charcoal">{project.tools.join(", ")}</span>
+                <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                  <span className="text-charcoal/40 uppercase">Tools:</span>
+                  {project.tools.map((tool) => (
+                    <span
+                      key={tool}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-beige/35 border border-beige/60 font-medium text-charcoal"
+                    >
+                      <SoftwareLogo name={tool} className="w-3.5 h-3.5" />
+                      <span>{tool}</span>
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>

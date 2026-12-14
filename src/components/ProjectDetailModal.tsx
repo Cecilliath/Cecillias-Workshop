@@ -1,7 +1,8 @@
 import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiX, FiExternalLink, FiDownload, FiCheckCircle } from "react-icons/fi";
+import { FiX, FiExternalLink, FiDownload } from "react-icons/fi";
 import type { ProjectItem } from "../data/projectsData";
+import { SoftwareLogo } from "./SoftwareLogo";
 
 const FIGMA_PROTOTYPE_URL =
   "https://www.figma.com/proto/Qb57upoFcCbkYsyWWwn4QX/WireFrame-Lintar?node-id=120-26&p=f&t=UFhrNVm80aB2u6aw-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=120%3A17&show-proto-sidebar=1";
@@ -28,7 +29,7 @@ export const ProjectDetailModal: React.FC<Props> = ({ project, onClose }) => {
 
   if (!project || project.type === "webtoon") return null;
 
-  const isUiUx = project.type === "uiux";
+  const isAcademicPortal = project.id === "uiux-academic-portal";
 
   return (
     <AnimatePresence>
@@ -67,8 +68,8 @@ export const ProjectDetailModal: React.FC<Props> = ({ project, onClose }) => {
             </p>
           </div>
 
-          {/* ─── UI/UX: Simplified view ─── */}
-          {isUiUx ? (
+          {/* ─── Academic Portal Figma-only UI/UX view ─── */}
+          {isAcademicPortal ? (
             <div className="w-full mb-8">
               {/* Figma Prototype CTA */}
               <div className="bg-beige/15 border border-beige/50 p-6 md:p-8 text-center">
@@ -137,6 +138,47 @@ export const ProjectDetailModal: React.FC<Props> = ({ project, onClose }) => {
                 />
               )}
 
+              {/* Responsive Desktop & Mobile UI Screens within the same project */}
+              {project.desktopScreens && project.desktopScreens.length > 0 && (
+                <div className="mt-8 w-full border-t border-beige/50 pt-6">
+                  <span className="text-xs font-mono uppercase tracking-widest text-brown block mb-4">
+                    DESKTOP UI DESIGN ({project.desktopScreens.length} SCREENS)
+                  </span>
+                  <div className="space-y-4">
+                    {project.desktopScreens.map((imgUrl, i) => (
+                      <div key={imgUrl} className="bg-cream border border-beige/60 overflow-hidden shadow-xs">
+                        <img
+                          src={imgUrl}
+                          alt={`${project.title} desktop view ${i + 1}`}
+                          className="w-full h-auto block"
+                          loading="lazy"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {project.mobileScreens && project.mobileScreens.length > 0 && (
+                <div className="mt-8 w-full border-t border-beige/50 pt-6">
+                  <span className="text-xs font-mono uppercase tracking-widest text-brown block mb-4">
+                    MOBILE UI DESIGN ({project.mobileScreens.length} SCREENS)
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 items-start">
+                    {project.mobileScreens.map((imgUrl, i) => (
+                      <div key={imgUrl} className="bg-cream border border-beige/60 overflow-hidden shadow-xs">
+                        <img
+                          src={imgUrl}
+                          alt={`${project.title} mobile view ${i + 1}`}
+                          className="w-full h-auto block"
+                          loading="lazy"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* Editorial Collection / Character Sheets Gallery */}
               {project.additionalImages && project.additionalImages.length > 0 && (
                 <div className="mt-8 w-full border-t border-beige/50 pt-6">
@@ -172,14 +214,14 @@ export const ProjectDetailModal: React.FC<Props> = ({ project, onClose }) => {
               <p className="text-xs font-mono uppercase tracking-widest text-charcoal/50 mb-1">
                 Tools & Software
               </p>
-              <div className="flex flex-wrap gap-2 pt-1">
+              <div className="flex flex-wrap gap-2.5 pt-1">
                 {project.tools.map((tool) => (
                   <span
                     key={tool}
-                    className="inline-flex items-center gap-1 text-xs font-mono text-brown px-3 py-1 rounded-full bg-cream border border-beige/60"
+                    className="inline-flex items-center gap-2 text-xs font-mono text-charcoal px-3 py-1.5 rounded-full bg-cream border border-beige/70 shadow-xs"
                   >
-                    <FiCheckCircle className="text-[10px] text-brown" />
-                    {tool}
+                    <SoftwareLogo name={tool} className="w-4 h-4" />
+                    <span>{tool}</span>
                   </span>
                 ))}
               </div>
@@ -188,7 +230,7 @@ export const ProjectDetailModal: React.FC<Props> = ({ project, onClose }) => {
 
           {/* External Links */}
           <div className="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-beige/60">
-            {isUiUx && (
+            {isAcademicPortal && (
               <a
                 href={FIGMA_PROTOTYPE_URL}
                 target="_blank"
@@ -198,7 +240,7 @@ export const ProjectDetailModal: React.FC<Props> = ({ project, onClose }) => {
                 <FiExternalLink /> VIEW FIGMA PROTOTYPE ↗
               </a>
             )}
-            {!isUiUx && project.pdfUrl && (
+            {!isAcademicPortal && project.pdfUrl && (
               <a
                 href={project.pdfUrl}
                 target="_blank"
@@ -208,7 +250,7 @@ export const ProjectDetailModal: React.FC<Props> = ({ project, onClose }) => {
                 <FiDownload /> View Project Brief / PDF
               </a>
             )}
-            {!isUiUx && project.driveUrl && (
+            {!isAcademicPortal && project.driveUrl && (
               <a
                 href={project.driveUrl}
                 target="_blank"

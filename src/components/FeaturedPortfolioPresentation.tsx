@@ -29,9 +29,9 @@ export const FeaturedPortfolioPresentation: React.FC<Props> = ({
         />
       </div>
 
-      {/* Separate Motion Graphics & Video section placed immediately after Digital Comic */}
+      {/* Separate Motion Graphics & Video section placed directly after Digital Comic */}
       {motionProjects.length > 0 && (
-        <div className="mt-14 md:mt-20 pt-10 md:pt-14 border-t border-beige/60">
+        <div className="mt-6 md:mt-8 pt-6 md:pt-8 border-t border-beige/60">
           <div className="mb-8 md:mb-10">
             <p className="section-label mb-2">Motion Graphics &amp; Video</p>
             <h3 className="font-display text-3xl md:text-4xl font-medium text-charcoal">

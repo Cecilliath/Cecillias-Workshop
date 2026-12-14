@@ -5,7 +5,6 @@ import crebo1 from "../assets/crebo1.jpg";
 import crebo2 from "../assets/crebo2.jpg";
 import crebo3 from "../assets/crebo3.jpg";
 import lia from "../assets/lia.jpg";
-import aqros from "../assets/aqros.png";
 import friday from "../assets/friday.png";
 
 export interface ArtGalleryItem {
@@ -388,7 +387,7 @@ export const localGalleryItems: ArtGalleryItem[] = [
   { name: "Crebo 2", image: crebo2, category: "Character Design" },
   { name: "Lia", image: lia, category: "Character Design" },
   { name: "Crebo 3", image: crebo3, category: "Character Design" },
-  { name: "Aqros", image: aqros, category: "Branding" },
+  { name: "Aqros", image: "/branding/aqros/cover.png", category: "Branding" },
   { name: "Friday", image: friday, category: "Branding" },
 ];
 

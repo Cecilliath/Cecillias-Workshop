@@ -10,6 +10,8 @@ import {
 } from "../data/skillsData";
 import { ScrollReveal, AnimatedCounter } from "./ScrollReveal";
 import { FiArrowUpRight } from "react-icons/fi";
+import { SoftwareLogo } from "./SoftwareLogo";
+import { getSoftwareLogoMeta } from "../data/softwareLogos";
 
 const stats = [
   { value: "10+", label: "Projects" },
@@ -26,6 +28,7 @@ const recruiterHighlights = [
 
 const SkillIcon: React.FC<{ item: SkillItem; large?: boolean }> = ({ item, large }) => {
   const Icon = item.icon;
+  const hasOfficialLogo = Boolean(getSoftwareLogoMeta(item.name));
   return (
     <motion.div
       whileHover={{ y: -3, scale: 1.03 }}
@@ -34,13 +37,21 @@ const SkillIcon: React.FC<{ item: SkillItem; large?: boolean }> = ({ item, large
       <div
         className={`flex items-center justify-center rounded-xl ${large ? "w-14 h-14" : "w-11 h-11"}`}
         style={{
-          backgroundColor: item.color ? `${item.color}20` : "rgba(232, 223, 212, 0.55)",
+          backgroundColor: hasOfficialLogo
+            ? "rgba(232, 223, 212, 0.35)"
+            : item.color
+            ? `${item.color}20`
+            : "rgba(232, 223, 212, 0.55)",
         }}
       >
-        <Icon
-          className={large ? "text-2xl" : "text-xl"}
-          style={{ color: item.color ?? "#6B5344" }}
-        />
+        {hasOfficialLogo ? (
+          <SoftwareLogo name={item.name} className={large ? "w-9 h-9" : "w-7 h-7"} />
+        ) : (
+          <Icon
+            className={large ? "text-2xl" : "text-xl"}
+            style={{ color: item.color ?? "#6B5344" }}
+          />
+        )}
       </div>
       <span className="text-xs font-medium text-charcoal leading-tight">{item.name}</span>
       {item.detail && <span className="text-[10px] text-charcoal/45">{item.detail}</span>}

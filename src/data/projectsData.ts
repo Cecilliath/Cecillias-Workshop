@@ -34,6 +34,8 @@ export interface ProjectItem {
   driveUrl?: string;
   pdfUrl?: string;
   additionalImages?: string[];
+  desktopScreens?: string[];
+  mobileScreens?: string[];
   episodes?: WebtoonEpisode[];
   isFeatured?: boolean;
   gridSpan?: 'full' | 'wide' | 'tall' | 'normal';
@@ -340,6 +342,36 @@ export const projectsData: ProjectItem[] = [
     aspectRatio: '4/5',
   },
   {
+    id: 'uiux-responsive-portfolio-jade-clark',
+    title: 'Visual Stylist Portfolio — Desktop & Mobile UI Design',
+    category: 'UI/UX',
+    year: '2026',
+    type: 'uiux',
+    thumbnail: '/uiux/portfolio/responsive-cover.png',
+    description: 'A unified responsive UI/UX web and mobile interface design system tailored for both desktop viewports and handheld smartphones, preserving cohesive editorial typography, color accents, and project presentation across screen sizes.',
+    role: 'UI/UX & Responsive Web Designer',
+    tools: ['Figma', 'Photoshop', 'Illustrator', 'InDesign'],
+    driveUrl: 'https://drive.google.com/drive/folders/1YShgtBZIrmfVat39FYyewGqaddb7Ym5K',
+    pdfUrl: 'https://drive.google.com/file/d/1FDGe8BRlRNQXq4zzB_rdnr3v3Gf6-WX2/view',
+    desktopScreens: [
+      '/uiux/portfolio/desktop/page-01.png',
+      '/uiux/portfolio/desktop/page-02.png',
+      '/uiux/portfolio/desktop/page-03.png',
+      '/uiux/portfolio/desktop/page-04.png',
+      '/uiux/portfolio/desktop/page-05.png',
+    ],
+    mobileScreens: [
+      '/uiux/portfolio/mobile/page-01.png',
+      '/uiux/portfolio/mobile/page-02.png',
+      '/uiux/portfolio/mobile/page-03.png',
+      '/uiux/portfolio/mobile/page-04.png',
+      '/uiux/portfolio/mobile/page-05.png',
+      '/uiux/portfolio/mobile/page-06.png',
+    ],
+    gridSpan: 'wide',
+    aspectRatio: '1600/1000',
+  },
+  {
     id: '1MrgWIuS5vC5M8pFVFFuMRo2hNOoQQi7X',
     title: 'Brand Identity Logo Design',
     category: 'GRAPHIC DESIGN',
@@ -361,13 +393,14 @@ export const projectsData: ProjectItem[] = [
     category: 'BRANDING',
     year: '2025',
     type: 'poster',
-    thumbnail: '/branding/aqros/cover-dieline.png',
+    thumbnail: '/branding/aqros/cover.png',
     description: 'An aquatic masculinity fragrance brand identity combining custom logogram & supergraphic development, 100ml bottle and folding-box packaging dielines, 3D point-of-purchase displays, and social media campaign layouts.',
     role: 'Visual Identity & Packaging Designer',
     tools: ['Illustrator', 'Photoshop', 'Procreate'],
     driveUrl: 'https://drive.google.com/file/d/1aH2V3NpWBPqI9gDI_kH5K5okkUC703W-/view?usp=sharing',
     pdfUrl: 'https://drive.google.com/file/d/1aH2V3NpWBPqI9gDI_kH5K5okkUC703W-/view',
     additionalImages: [
+      '/branding/aqros/cover-dieline.png',
       '/branding/aqros/page-08.png',
       '/branding/aqros/page-04.png',
       '/branding/aqros/page-07.png',
@@ -375,7 +408,7 @@ export const projectsData: ProjectItem[] = [
       '/branding/aqros/page-12.png',
     ],
     gridSpan: 'normal',
-    aspectRatio: '2000/1964',
+    aspectRatio: '1536/1024',
   },
 
   // ─── 5. MEDIA LAYOUTING DESIGN ───
