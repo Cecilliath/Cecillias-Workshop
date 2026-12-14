@@ -38,18 +38,28 @@ export const ProjectCard: React.FC<Props> = ({ project, onSelectProject, layoutV
   const isComposition = layoutVariant === "composition";
   const isUiUx = project.type === "uiux";
 
-  const getAspectRatioClass = () => {
+  const getContainerClass = () => {
     if (isComposition) {
       if (project.type === "webtoon" || project.aspectRatio === "9/16" || project.id === "1NaHd5zr5TYA0w191-YH4AMhtM8ccXwF2") {
         return "aspect-[4/5] lg:aspect-auto flex-1 min-h-0";
       }
       return "aspect-[16/9] lg:aspect-auto flex-1 min-h-0";
     }
-    return "aspect-[4/3]";
+    if (isUiUx) {
+      return "aspect-[4/5]";
+    }
+    if (project.type === "motion") {
+      return project.aspectRatio === "9/16" ? "aspect-[9/16]" : "aspect-video";
+    }
+    return "w-full";
   };
 
-  const objectPositionClass = project.type === "webtoon" ? "object-top" : "object-center";
-  const mediaFitClass = `w-full h-full object-cover ${objectPositionClass}`;
+  const objectPositionClass = project.type === "webtoon" ? "object-center" : "object-center";
+  const isNaturalImageCard = !isComposition && !isUiUx && project.type !== "motion";
+  const mediaFitClass = isNaturalImageCard
+    ? "w-full h-auto block"
+    : `w-full h-full object-cover ${objectPositionClass}`;
+  const frameBgClass = project.type === "webtoon" ? "bg-[#111010]" : "bg-beige/15";
 
   const handleClick = () => {
     if (isUiUx) {
@@ -69,7 +79,7 @@ export const ProjectCard: React.FC<Props> = ({ project, onSelectProject, layoutV
       className={`group cursor-pointer flex flex-col w-full select-none ${isComposition ? "h-full min-h-0" : ""}`}
       onClick={handleClick}
     >
-      <div className={`relative w-full ${getAspectRatioClass()} bg-beige/20 overflow-hidden flex items-center justify-center border border-beige/40 rounded-sm`}>
+      <div className={`relative w-full ${getContainerClass()} ${frameBgClass} overflow-hidden flex items-center justify-center border border-beige/40 rounded-sm`}>
         {isUiUx ? (
           /* Phone mockup for UI/UX project */
           <PhoneMockup thumbnailSrc={uiuxThumb} alt={project.title} />
@@ -121,7 +131,7 @@ export const ProjectCard: React.FC<Props> = ({ project, onSelectProject, layoutV
         </div>
       </div>
 
-      <div className={`flex items-baseline justify-between gap-2 shrink-0 ${isComposition ? "mt-2.5" : "mt-3"}`}>
+      <div className={`flex items-baseline justify-between gap-2 shrink-0 ${isComposition ? "mt-2" : "mt-2"}`}>
         <div>
           <h3 className={`font-display font-medium text-charcoal group-hover:text-brown transition-colors leading-snug line-clamp-1 ${isComposition ? "text-sm md:text-base" : "text-base md:text-lg"}`}>
             {project.title}

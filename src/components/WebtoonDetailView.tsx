@@ -125,26 +125,35 @@ export const WebtoonDetailView: React.FC<Props> = ({ project, onClose }) => {
         {/* Reader Content Area */}
         <main className="flex-grow py-10 px-4 md:px-8 max-w-4xl mx-auto w-full">
           {/* Header & Synopsis */}
-          <div className="mb-12 text-center max-w-2xl mx-auto border-b border-beige/60 pb-10">
-            <span className="inline-block text-xs uppercase tracking-widest font-mono text-brown bg-beige/40 px-3.5 py-1 rounded-full mb-3 border border-beige/60">
-              INDONESIAN DIGITAL WEBTOON COMIC · {project.year}
-            </span>
-            <h1 className="font-display text-4xl md:text-5xl font-medium text-charcoal mb-4">
-              {project.title}
-            </h1>
-            <p className="text-charcoal/70 text-sm md:text-base leading-relaxed text-justify md:text-center mb-6">
-              {project.description}
-            </p>
+          <div className="mb-12 max-w-3xl mx-auto border-b border-beige/60 pb-10 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
+            <div className="w-40 sm:w-44 shrink-0 rounded-lg overflow-hidden shadow-elevated bg-[#111010] border border-charcoal/20">
+              <img
+                src={project.thumbnail}
+                alt={`${project.title} cover`}
+                className="w-full h-auto block object-cover"
+              />
+            </div>
+            <div className="flex-1">
+              <span className="inline-block text-xs uppercase tracking-widest font-mono text-brown bg-beige/40 px-3.5 py-1 rounded-full mb-3 border border-beige/60">
+                INDONESIAN DIGITAL WEBTOON COMIC · {project.year}
+              </span>
+              <h1 className="font-display text-4xl md:text-5xl font-medium text-charcoal mb-4">
+                {project.title}
+              </h1>
+              <p className="text-charcoal/70 text-sm md:text-base leading-relaxed mb-6">
+                {project.description}
+              </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-charcoal/60 pt-2">
-              <div>
-                <span className="text-charcoal/40 uppercase">Role:</span>{" "}
-                <span className="font-medium text-charcoal">{project.role}</span>
-              </div>
-              <span>·</span>
-              <div>
-                <span className="text-charcoal/40 uppercase">Tools:</span>{" "}
-                <span className="font-medium text-charcoal">{project.tools.join(", ")}</span>
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs font-mono text-charcoal/60 pt-2">
+                <div>
+                  <span className="text-charcoal/40 uppercase">Role:</span>{" "}
+                  <span className="font-medium text-charcoal">{project.role}</span>
+                </div>
+                <span>·</span>
+                <div>
+                  <span className="text-charcoal/40 uppercase">Tools:</span>{" "}
+                  <span className="font-medium text-charcoal">{project.tools.join(", ")}</span>
+                </div>
               </div>
             </div>
           </div>
@@ -194,14 +203,14 @@ export const WebtoonDetailView: React.FC<Props> = ({ project, onClose }) => {
 
                 {/* Episode Long Vertical Comic Panels - Continuous Vertical Webtoon Strip */}
                 {ep.panels && ep.panels.length > 0 ? (
-                  <div className="max-w-2xl mx-auto bg-charcoal/5 p-2 md:p-4 rounded-xl border border-beige/60 shadow-soft">
+                  <div className="max-w-2xl mx-auto bg-[#0f0e0e] p-2 md:p-4 rounded-xl border border-charcoal/25 shadow-elevated">
                     <div className="flex flex-col items-center w-full">
                       {ep.panels.map((panelUrl, i) => (
                         <img
                           key={i}
                           src={panelUrl}
                           alt={`${ep.title} panel ${i + 1}`}
-                          className="w-full h-auto block max-w-full rounded-none border-b border-black/5 object-contain"
+                          className="w-full h-auto block max-w-full rounded-none object-contain"
                           loading={i > 2 ? "lazy" : "eager"}
                         />
                       ))}

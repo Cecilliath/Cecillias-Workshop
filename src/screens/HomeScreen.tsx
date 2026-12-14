@@ -16,11 +16,12 @@ import { FloatingDecorations } from "../components/FloatingDecorations";
 import portrait from "/me.jpeg";
 import { projectsData, filterCategories } from "../data/projectsData";
 import type { FilterCategory, ProjectItem } from "../data/projectsData";
-import { ProjectCard } from "../components/ProjectCard";
 import { FeaturedMotionCV } from "../components/FeaturedMotionCV";
+import { MasonryGallery } from "../components/MasonryGallery";
 import { ProjectCategoryFilter } from "../components/ProjectCategoryFilter";
 import { ProjectDetailModal } from "../components/ProjectDetailModal";
 import { WebtoonDetailView } from "../components/WebtoonDetailView";
+import { FeaturedPortfolioPresentation } from "../components/FeaturedPortfolioPresentation";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 32 },
@@ -82,11 +83,6 @@ const experience = [
 const educationItems = experience.filter((item) => item.type === "education");
 const workItems = experience.filter((item) => item.type === "work");
 const MOTION_CV_ID = "1ztLLmKSNEMbyUXDvbPt547zSwMCv4GpB";
-const DOVE_ID = "1Ms3yyqZUS_WK7SyfJLkkmf7p5RuIoWa-";
-const SDG_ID = "13hEFnfS8c25WMOhtBvwVXz5bG4EupQpn";
-const TRAVELOKA_ID = "1NaHd5zr5TYA0w191-YH4AMhtM8ccXwF2";
-const WEBTOON_ID = "webtoon-setelah-lampu-padam";
-const COMPOSITION_IDS = [SDG_ID, DOVE_ID, WEBTOON_ID, TRAVELOKA_ID];
 
 export const HomeScreen: React.FC = () => {
   const [imgLoaded, setImgLoaded] = useState(false);
@@ -95,25 +91,16 @@ export const HomeScreen: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   const motionCvProject = projectsData.find((p) => p.id === MOTION_CV_ID);
-  const doveProject = projectsData.find((p) => p.id === DOVE_ID);
-  const sdgProject = projectsData.find((p) => p.id === SDG_ID);
-  const travelokaProject = projectsData.find((p) => p.id === TRAVELOKA_ID);
-  const webtoonProject = projectsData.find((p) => p.id === WEBTOON_ID);
+  const isFeaturedPresentation = activeFilter === "FEATURED PROJECTS";
+  const motionProjects = projectsData.filter((p) => p.category === "MOTION VIDEO");
 
   const showFeaturedMotionCv =
     !!motionCvProject &&
     (activeFilter === "ALL" || activeFilter === "MOTION VIDEO");
 
-  const showSpecialComposition =
-    activeFilter === "ALL" &&
-    !!sdgProject &&
-    !!doveProject &&
-    !!webtoonProject &&
-    !!travelokaProject;
-
   const mainGridProjects = projectsData.filter((p) => {
+    if (isFeaturedPresentation) return false;
     if (showFeaturedMotionCv && p.id === MOTION_CV_ID) return false;
-    if (showSpecialComposition && COMPOSITION_IDS.includes(p.id)) return false;
     if (activeFilter === "ALL") return true;
     return p.category === activeFilter;
   });
@@ -279,7 +266,7 @@ export const HomeScreen: React.FC = () => {
                           className="group cursor-pointer"
                         >
                           <motion.div whileHover={{ y: -4 }} className="card-soft overflow-hidden">
-                            <div className="aspect-[4/3] overflow-hidden bg-beige/20">
+                            <div className="aspect-video overflow-hidden bg-beige/20">
                               <img
                                 src={item.thumbnail}
                                 alt={item.title}
@@ -335,70 +322,33 @@ export const HomeScreen: React.FC = () => {
                 />
               </div>
 
-              {showFeaturedMotionCv && motionCvProject && (
-                <FeaturedMotionCV
-                  project={motionCvProject}
+              {isFeaturedPresentation ? (
+                <FeaturedPortfolioPresentation
+                  motionProjects={motionProjects}
                   onSelectProject={(p) => setSelectedProject(p)}
                 />
-              )}
+              ) : (
+                <>
+                  {showFeaturedMotionCv && motionCvProject && (
+                    <FeaturedMotionCV
+                      project={motionCvProject}
+                      onSelectProject={(p) => setSelectedProject(p)}
+                    />
+                  )}
 
-              {showSpecialComposition &&
-                sdgProject &&
-                doveProject &&
-                webtoonProject &&
-                travelokaProject && (
-                <div
-                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[minmax(0,1fr)_minmax(0,1fr)] gap-4 sm:gap-6 lg:gap-8 mb-12 lg:mb-16 lg:h-[min(48vw,530px)]"
-                >
-                  <div className="lg:col-start-1 lg:row-start-1 min-h-0 h-full">
-                    <ProjectCard
-                      project={sdgProject}
+                  {mainGridProjects.length > 0 && (
+                    <MasonryGallery
+                      projects={mainGridProjects}
                       onSelectProject={(p) => setSelectedProject(p)}
-                      layoutVariant="composition"
                     />
-                  </div>
-                  <div className="lg:col-start-1 lg:row-start-2 min-h-0 h-full">
-                    <ProjectCard
-                      project={doveProject}
-                      onSelectProject={(p) => setSelectedProject(p)}
-                      layoutVariant="composition"
-                    />
-                  </div>
-                  <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2 min-h-0 h-full">
-                    <ProjectCard
-                      project={webtoonProject}
-                      onSelectProject={(p) => setSelectedProject(p)}
-                      layoutVariant="composition"
-                    />
-                  </div>
-                  <div className="lg:col-start-3 lg:row-start-1 lg:row-span-2 min-h-0 h-full">
-                    <ProjectCard
-                      project={travelokaProject}
-                      onSelectProject={(p) => setSelectedProject(p)}
-                      layoutVariant="composition"
-                    />
-                  </div>
-                </div>
-              )}
+                  )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 items-start">
-                {mainGridProjects.map((project, i) => (
-                  <div key={project.id} className="col-span-1 w-full">
-                    <ScrollReveal delay={i * 0.04}>
-                      <ProjectCard
-                        project={project}
-                        onSelectProject={(p) => setSelectedProject(p)}
-                        layoutVariant="normal"
-                      />
-                    </ScrollReveal>
-                  </div>
-                ))}
-              </div>
-
-              {mainGridProjects.length === 0 && !showFeaturedMotionCv && !showSpecialComposition && (
-                <p className="text-sm text-charcoal/45 font-mono text-center py-20 uppercase tracking-wider">
-                  No projects available in this category yet.
-                </p>
+                  {mainGridProjects.length === 0 && !showFeaturedMotionCv && (
+                    <p className="text-sm text-charcoal/45 font-mono text-center py-20 uppercase tracking-wider">
+                      No projects available in this category yet.
+                    </p>
+                  )}
+                </>
               )}
             </div>
           </motion.section>

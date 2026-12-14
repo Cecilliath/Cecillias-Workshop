@@ -32,7 +32,7 @@ export const FeaturedMotionCV: React.FC<Props> = ({ project, onSelectProject }) 
       </div>
 
       {/* Editorial Video Hero Framing - Clean & Quiet */}
-      <div className="relative w-full aspect-[16/9] md:aspect-[21/9] bg-charcoal/90 overflow-hidden shadow-soft group-hover:shadow-elevated transition-shadow duration-500">
+      <div className="relative w-full aspect-video max-h-[540px] bg-charcoal/90 overflow-hidden shadow-soft group-hover:shadow-elevated transition-shadow duration-500">
         {!hasError && project.previewVideo ? (
           <video
             ref={videoRef}

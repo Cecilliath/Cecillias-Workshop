@@ -229,11 +229,11 @@ export const gdriveProjects: ArtGalleryItem[] = [
     "isVideo": false
   },
   {
-    "id": "18ewR9Tof5LpDseCkzhpHVXhJmPB_quDa",
-    "name": "LOGO",
-    "image": "https://lh3.googleusercontent.com/d/18ewR9Tof5LpDseCkzhpHVXhJmPB_quDa=w1000",
+    "id": "10O74Mk7Ba4Uzqo7lxzvxcRkHuiV0nm__",
+    "name": "Johnny Andrean Promotional Poster",
+    "image": "/posters/johnny-andrean-redesign.png",
     "category": "Posters",
-    "driveUrl": "https://drive.google.com/file/d/18ewR9Tof5LpDseCkzhpHVXhJmPB_quDa/view?usp=sharing",
+    "driveUrl": "https://drive.google.com/file/d/10O74Mk7Ba4Uzqo7lxzvxcRkHuiV0nm__/view?usp=sharing",
     "mimeType": "image/png",
     "isVideo": false
   },

@@ -141,7 +141,7 @@ export const ProjectDetailModal: React.FC<Props> = ({ project, onClose }) => {
               {project.additionalImages && project.additionalImages.length > 0 && (
                 <div className="mt-8 w-full border-t border-beige/50 pt-6">
                   <span className="text-xs font-mono uppercase tracking-widest text-brown block mb-4">
-                    ADDITIONAL ARTWORK & MODEL SHEETS
+                    ADDITIONAL ARTWORK, BRAND SPREADS & MOCKUPS
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {project.additionalImages.map((imgUrl, i) => (

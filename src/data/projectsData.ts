@@ -1,4 +1,12 @@
-export type FilterCategory = 'ALL' | 'MOTION VIDEO' | 'GRAPHIC DESIGN' | 'BRANDING' | 'DIGITAL ILLUSTRATION' | 'WEBTOON' | 'UI/UX';
+export type FilterCategory =
+  | 'ALL'
+  | 'FEATURED PROJECTS'
+  | 'MOTION VIDEO'
+  | 'GRAPHIC DESIGN'
+  | 'BRANDING'
+  | 'DIGITAL ILLUSTRATION'
+  | 'WEBTOON'
+  | 'UI/UX';
 
 export type ProjectType = 'motion' | 'poster' | 'character' | 'webtoon' | 'apparel' | 'digital' | 'uiux' | 'logo';
 
@@ -13,7 +21,7 @@ export interface WebtoonEpisode {
 export interface ProjectItem {
   id: string;
   title: string;
-  category: Exclude<FilterCategory, 'ALL'>;
+  category: Exclude<FilterCategory, 'ALL' | 'FEATURED PROJECTS'>;
   year: string;
   type: ProjectType;
   thumbnail: string;
@@ -29,11 +37,12 @@ export interface ProjectItem {
   episodes?: WebtoonEpisode[];
   isFeatured?: boolean;
   gridSpan?: 'full' | 'wide' | 'tall' | 'normal';
-  aspectRatio?: '16/9' | '3/4' | '4/5' | '9/16' | '1/1' | '2/3';
+  aspectRatio?: string;
 }
 
 export const filterCategories: FilterCategory[] = [
   'ALL',
+  'FEATURED PROJECTS',
   'MOTION VIDEO',
   'GRAPHIC DESIGN',
   'BRANDING',
@@ -43,7 +52,7 @@ export const filterCategories: FilterCategory[] = [
 ];
 
 export const projectsData: ProjectItem[] = [
-  // ─── MOTION GRAPHICS & VIDEO ───
+  // ─── 1. MOTION VIDEOS ───
   {
     id: '1ztLLmKSNEMbyUXDvbPt547zSwMCv4GpB',
     title: 'Motion CV & Visual Reel',
@@ -61,7 +70,6 @@ export const projectsData: ProjectItem[] = [
     gridSpan: 'wide',
     aspectRatio: '16/9',
   },
-
   {
     id: '1Ms3yyqZUS_WK7SyfJLkkmf7p5RuIoWa-',
     title: "Dove's Video Campaign Project",
@@ -73,7 +81,7 @@ export const projectsData: ProjectItem[] = [
     youtubeId: 'XOsQivDEJeI',
     description: 'A 2D animated commercial campaign video focusing on soft visual storytelling, gentle color palettes, and emotional brand connection.',
     role: '2D Animator & Storyboard Artist',
-    tools: ['After Effects', 'Capcut' ,'Procreate'],
+    tools: ['After Effects', 'Capcut', 'Procreate'],
     driveUrl: 'https://drive.google.com/file/d/1Ms3yyqZUS_WK7SyfJLkkmf7p5RuIoWa-/view?usp=sharing',
     gridSpan: 'normal',
     aspectRatio: '16/9',
@@ -111,20 +119,90 @@ export const projectsData: ProjectItem[] = [
     aspectRatio: '9/16',
   },
 
-  // ─── WEBTOON DIGITAL COMIC ───
+  // ─── 2. PROMOTIONAL DESIGN / POSTERS ───
+  {
+    id: '10O74Mk7Ba4Uzqo7lxzvxcRkHuiV0nm__',
+    title: 'Johnny Andrean School & Training — Promotional Poster',
+    category: 'GRAPHIC DESIGN',
+    year: '2025',
+    type: 'poster',
+    thumbnail: '/posters/johnny-andrean-redesign.png',
+    description: 'A promotional recruitment banner redesign for Johnny Andrean School & Training featuring bold red/charcoal typographic hierarchy, clear call-to-action, and studio photography framing.',
+    role: 'Promotional & Layout Designer',
+    tools: ['Photoshop', 'Canva'],
+    driveUrl: 'https://drive.google.com/file/d/10O74Mk7Ba4Uzqo7lxzvxcRkHuiV0nm__/view?usp=sharing',
+    gridSpan: 'normal',
+    aspectRatio: '3000/2000',
+  },
+  {
+    id: '1XUhtLd063Lq7I2aTwtusoTG8rdpgfI4o',
+    title: 'Internet Rumah Gak Ribet',
+    category: 'GRAPHIC DESIGN',
+    year: '2026',
+    type: 'poster',
+    thumbnail: '/posters/internet-rumah.png',
+    description: 'A promotional advertising poster design engineered for clear message hierarchy, vibrant brand tones, and high-impact visual appeal.',
+    role: 'Poster & Visual Designer',
+    tools: ['Canva'],
+    driveUrl: 'https://drive.google.com/file/d/1XUhtLd063Lq7I2aTwtusoTG8rdpgfI4o/view?usp=sharing',
+    gridSpan: 'normal',
+    aspectRatio: '1169/2480',
+  },
+  {
+    id: '1ZgT8mdwfyqb666ufE3nkqs-Wtw2GEQsD',
+    title: 'Yoghurt Series Campaign',
+    category: 'GRAPHIC DESIGN',
+    year: '2026',
+    type: 'poster',
+    thumbnail: '/posters/yoghurt-series.png',
+    description: 'A fresh, pastel-toned promotional poster series created for a beverage product launch highlighting natural ingredients and playful typography.',
+    role: 'Brand & Editorial Designer',
+    tools: ['Canva'],
+    driveUrl: 'https://drive.google.com/file/d/1ZgT8mdwfyqb666ufE3nkqs-Wtw2GEQsD/view?usp=sharing',
+    gridSpan: 'normal',
+    aspectRatio: '1980/1080',
+  },
+  {
+    id: '1NZg260mA08QAmWVYTKYOLtVZU1sfN7k2',
+    title: 'Asia.A Restaurant Banner Design',
+    category: 'GRAPHIC DESIGN',
+    year: '2026',
+    type: 'poster',
+    thumbnail: '/posters/asia-a-banner.png',
+    description: 'Large-format event banner graphic designed for high visibility, balanced compositional spacing, and cohesive restaurant branding.',
+    role: 'Banner & Event Graphic Designer',
+    tools: ['Canva'],
+    driveUrl: 'https://drive.google.com/file/d/1NZg260mA08QAmWVYTKYOLtVZU1sfN7k2/view?usp=sharing',
+    gridSpan: 'wide',
+    aspectRatio: '2000/1000',
+  },
+  {
+    id: '1Vtp-H-gGiUujHlt6AV03nFRimaTKbWJz',
+    title: 'Diversity Is Our Strength',
+    category: 'GRAPHIC DESIGN',
+    year: '2025',
+    type: 'poster',
+    thumbnail: '/posters/diversity-strength.png',
+    description: 'A striking social awareness poster celebrating cultural diversity through modern typographic alignment and expressive graphic composition.',
+    role: 'Graphic & Poster Designer',
+    tools: ['Illustrator', 'Photoshop'],
+    driveUrl: 'https://drive.google.com/file/d/1Vtp-H-gGiUujHlt6AV03nFRimaTKbWJz/view?usp=sharing',
+    gridSpan: 'normal',
+    aspectRatio: '1414/2000',
+  },
   {
     id: 'webtoon-setelah-lampu-padam',
     title: 'Setelah Lampu Padam',
     category: 'WEBTOON',
     year: '2026',
     type: 'webtoon',
-    thumbnail: '/webtoon/ep1-scene1.jpg',
+    thumbnail: '/webtoon/cover.jpg',
     description: 'An original 5-episode Indonesian digital webtoon comic exploring dark folklore, supernatural mystery, and atmospheric visual storytelling.',
     role: 'Comic Artist, Illustrator & Storywriter',
     tools: ['Procreate', 'Canva'],
     driveUrl: 'https://drive.google.com/drive/folders/10ThtT0MwcQ9c03X6KQjd-tDs1oMwR-sl',
     gridSpan: 'normal',
-    aspectRatio: '3/4',
+    aspectRatio: '1600/2270',
     episodes: [
       {
         episodeNumber: '01',
@@ -158,129 +236,106 @@ export const projectsData: ProjectItem[] = [
         title: 'Episode 03 — Dia Menatapku',
         panels: [
           '/webtoon/ep3-scene1.jpg',
+          '/webtoon/ep3-scene2.jpg',
+          '/webtoon/ep3-scene3.jpg',
+          '/webtoon/ep3-scene4.jpg',
+          '/webtoon/ep3-scene5.jpg',
+          '/webtoon/ep3-scene6.jpg',
         ],
       },
       {
         episodeNumber: '04',
         title: 'Episode 04 — Siapa di Bawah?',
-        panels: [],
-        isTeaser: true,
+        panels: [
+          '/webtoon/ep4-scene1.jpg',
+          '/webtoon/ep4-scene2.jpg',
+          '/webtoon/ep4-scene3.jpg',
+          '/webtoon/ep4-scene4.jpg',
+          '/webtoon/ep4-scene5.jpg',
+          '/webtoon/ep4-scene6.jpg',
+        ],
       },
       {
         episodeNumber: '05',
         title: 'Episode 05 — Penghuni Malam',
-        panels: [],
-        isTeaser: true,
+        panels: [
+          '/webtoon/ep5-scene1.jpg',
+          '/webtoon/ep5-scene2.jpg',
+          '/webtoon/ep5-scene3.jpg',
+          '/webtoon/ep5-scene4.jpg',
+          '/webtoon/ep5-scene5.jpg',
+          '/webtoon/ep5-scene6.jpg',
+          '/webtoon/ep5-scene7.jpg',
+        ],
       },
     ],
   },
 
-  // ─── GRAPHIC DESIGN ───
+  // ─── 3. BRANDING & IDENTITY ───
   {
-    id: '1Vtp-H-gGiUujHlt6AV03nFRimaTKbWJz',
-    title: 'Diversity Is Our Strength',
-    category: 'GRAPHIC DESIGN',
-    year: '2025',
-    type: 'poster',
-    thumbnail: 'https://lh3.googleusercontent.com/d/1Vtp-H-gGiUujHlt6AV03nFRimaTKbWJz=w1000',
-    description: 'A striking social awareness poster celebrating cultural diversity through modern typographic alignment and expressive graphic composition.',
-    role: 'Graphic & Poster Designer',
-    tools: ['Illustrator', 'Photoshop'],
-    driveUrl: 'https://drive.google.com/file/d/1Vtp-H-gGiUujHlt6AV03nFRimaTKbWJz/view?usp=sharing',
-    gridSpan: 'normal',
-    aspectRatio: '3/4',
-  },
-  {
-    id: '1XUhtLd063Lq7I2aTwtusoTG8rdpgfI4o',
-    title: 'Internet Rumah Gak Ribet',
-    category: 'GRAPHIC DESIGN',
+    id: '1rYFXkkDfJwz1RBuwXVHj5ezesuD7ivdh',
+    title: 'Kriyativa — Brand Identity & Graphic Standard Manual',
+    category: 'BRANDING',
     year: '2026',
     type: 'poster',
-    thumbnail: 'https://lh3.googleusercontent.com/d/1XUhtLd063Lq7I2aTwtusoTG8rdpgfI4o=w1000',
-    description: 'A promotional advertising poster design engineered for clear message hierarchy, vibrant brand tones, and high-impact visual appeal.',
-    role: 'Poster & Visual Designer',
-    tools: ['Canva'],
-    driveUrl: 'https://drive.google.com/file/d/1XUhtLd063Lq7I2aTwtusoTG8rdpgfI4o/view?usp=sharing',
-    gridSpan: 'normal',
-    aspectRatio: '3/4',
-  },
-  {
-    id: '1ZgT8mdwfyqb666ufE3nkqs-Wtw2GEQsD',
-    title: 'Yoghurt Series Campaign',
-    category: 'GRAPHIC DESIGN',
-    year: '2026',
-    type: 'poster',
-    thumbnail: 'https://lh3.googleusercontent.com/d/1ZgT8mdwfyqb666ufE3nkqs-Wtw2GEQsD=w1000',
-    description: 'A fresh, pastel-toned promotional poster series created for a beverage product launch highlighting natural ingredients and playful typography.',
-    role: 'Brand & Editorial Designer',
-    tools: ['Canva'],
-    driveUrl: 'https://drive.google.com/file/d/1ZgT8mdwfyqb666ufE3nkqs-Wtw2GEQsD/view?usp=sharing',
-    gridSpan: 'normal',
-    aspectRatio: '3/4',
-  },
-  {
-    id: '1NZg260mA08QAmWVYTKYOLtVZU1sfN7k2',
-    title: 'Asia.A Restaurant Banner Design',
-    category: 'GRAPHIC DESIGN',
-    year: '2026',
-    type: 'poster',
-    thumbnail: 'https://lh3.googleusercontent.com/d/1NZg260mA08QAmWVYTKYOLtVZU1sfN7k2=w1000',
-    description: 'Large-format event banner graphic designed for high visibility, balanced compositional spacing, and cohesive restaurant branding.',
-    role: 'Banner & Event Graphic Designer',
-    tools: ['Canva'],
-    driveUrl: 'https://drive.google.com/file/d/1NZg260mA08QAmWVYTKYOLtVZU1sfN7k2/view?usp=sharing',
+    thumbnail: '/branding/kriyativa/page-01.png',
+    description: 'A comprehensive 34-page Graphic Standard Manual (GSM) for Kriyativa, an artisan craft exhibition platform uniting traditional Indonesian batik motifs with modern typography, color systems, a custom mascot (Kriya), and merchandise mockups.',
+    role: 'Brand Identity & GSM Designer',
+    tools: ['Illustrator', 'Photoshop', 'InDesign'],
+    driveUrl: 'https://drive.google.com/file/d/1rYFXkkDfJwz1RBuwXVHj5ezesuD7ivdh/view?usp=sharing',
+    pdfUrl: 'https://drive.google.com/file/d/1rYFXkkDfJwz1RBuwXVHj5ezesuD7ivdh/view',
+    additionalImages: [
+      '/branding/kriyativa/page-07.png',
+      '/branding/kriyativa/page-10.png',
+      '/branding/kriyativa/page-13.png',
+      '/branding/kriyativa/page-14.png',
+      '/branding/kriyativa/page-21.png',
+      '/branding/kriyativa/page-23.png',
+      '/branding/kriyativa/page-25.png',
+      '/branding/kriyativa/page-27.png',
+      '/branding/kriyativa/page-29.png',
+      '/branding/kriyativa/page-30.png',
+      '/branding/kriyativa/page-31.png',
+      '/branding/kriyativa/page-32.png',
+    ],
     gridSpan: 'wide',
-    aspectRatio: '16/9',
+    aspectRatio: '1684/1190',
   },
-
-  // ─── BRANDING ───
   {
     id: '1TYFdb6SK10F4QEaBFSX1eE_oz-w3FPQC',
     title: 'Sloosh — Brand Identity & Business Proposal',
     category: 'BRANDING',
     year: '2026',
     type: 'poster',
-    thumbnail: 'https://lh3.googleusercontent.com/d/1TYFdb6SK10F4QEaBFSX1eE_oz-w3FPQC=w1000',
-    description: 'A comprehensive brand identity system and business proposal created for Sloosh, establishing visual guidelines, brand collateral, color hierarchy, and strategic marketing positioning.',
+    thumbnail: '/branding/sloosh/page-01.png',
+    description: 'A comprehensive brand identity system and business proposal created for Sloosh!, establishing vibrant color & typography guidelines, custom mascot (Sloopie), beverage packaging, booth display, and social media collateral.',
     role: 'Brand Identity Designer & Strategist',
     tools: ['Illustrator', 'Photoshop', 'Canva'],
     driveUrl: 'https://drive.google.com/file/d/1TYFdb6SK10F4QEaBFSX1eE_oz-w3FPQC/view?usp=sharing',
     pdfUrl: 'https://drive.google.com/file/d/1TYFdb6SK10F4QEaBFSX1eE_oz-w3FPQC/view',
+    additionalImages: [
+      '/branding/sloosh/page-13.png',
+      '/branding/sloosh/page-14.png',
+      '/branding/sloosh/page-15.png',
+      '/branding/sloosh/page-18.png',
+      '/branding/sloosh/page-20.png',
+      '/branding/sloosh/page-21.png',
+      '/branding/sloosh/page-22.png',
+    ],
     gridSpan: 'wide',
     aspectRatio: '16/9',
   },
   {
-    id: '1aH2V3NpWBPqI9gDI_kH5K5okkUC703W-',
-    title: "L'Elixir — Perfume Brand Identity & Packaging",
-    category: 'BRANDING',
+    id: 'uiux-academic-portal',
+    title: 'Academic Portal Mobile App UI/UX Design',
+    category: 'UI/UX',
     year: '2026',
-    type: 'poster',
-    thumbnail: 'https://lh3.googleusercontent.com/d/1njm0-zlJf5jnyldvpTtFNHCGngHp7B_c=w1000',
-    description: 'An elegant fragrance brand identity presentation combining luxury packaging design, editorial typography, minimalist bottle graphics, and sensual visual storytelling.',
-    role: 'Visual Identity & Packaging Designer',
-    tools: ['Illustrator', 'Photoshop', 'Procreate'],
-    driveUrl: 'https://drive.google.com/file/d/1aH2V3NpWBPqI9gDI_kH5K5okkUC703W-/view?usp=sharing',
-    pdfUrl: 'https://drive.google.com/file/d/1aH2V3NpWBPqI9gDI_kH5K5okkUC703W-/view',
-    additionalImages: [
-      'https://lh3.googleusercontent.com/d/1njm0-zlJf5jnyldvpTtFNHCGngHp7B_c=w1000'
-    ],
-    gridSpan: 'normal',
-    aspectRatio: '3/4',
-  },
-  {
-    id: '1PS6oVjI9b_-_oaOLQWORBvFoPFR59aGi',
-    title: 'Streetwear T-Shirt Design & Garment Mockup',
-    category: 'GRAPHIC DESIGN',
-    year: '2025',
-    type: 'apparel',
-    thumbnail: 'https://lh3.googleusercontent.com/d/1PS6oVjI9b_-_oaOLQWORBvFoPFR59aGi=w1000',
-    description: 'Custom streetwear graphic apparel print design presented on photorealistic garment mockups for production, retail presentation, and brand merchandise.',
-    role: 'Apparel & Graphic Designer',
-    tools: ['Illustrator', 'Photoshop'],
-    driveUrl: 'https://drive.google.com/file/d/1PS6oVjI9b_-_oaOLQWORBvFoPFR59aGi/view?usp=sharing',
-    additionalImages: [
-      'https://lh3.googleusercontent.com/d/1o8rNgmrNfFu9wt-zXApIjqOFR9znj3cY=w1000'
-    ],
+    type: 'uiux',
+    thumbnail: '/uiux/academic-portal-thumb.jpg',
+    description: 'A student-centered academic management mobile application UI/UX design prototype featuring intuitive course tracking, personal bio profiles, academic status updates, and streamlined mobile navigation.',
+    role: 'UI/UX Designer & Mobile App Visual Strategist',
+    tools: ['Figma', 'Procreate', 'Illustrator'],
+    driveUrl: 'https://drive.google.com/drive/folders/1YShgtBZIrmfVat39FYyewGqaddb7Ym5K',
     gridSpan: 'normal',
     aspectRatio: '4/5',
   },
@@ -296,27 +351,83 @@ export const projectsData: ProjectItem[] = [
     tools: ['Illustrator'],
     driveUrl: 'https://drive.google.com/file/d/1MrgWIuS5vC5M8pFVFFuMRo2hNOoQQi7X/view?usp=sharing',
     gridSpan: 'normal',
+    aspectRatio: '2000/1414',
+  },
+
+  // ─── 4. AQROS BRANDING (SWAPPED WITH UI/UX) ───
+  {
+    id: '1aH2V3NpWBPqI9gDI_kH5K5okkUC703W-',
+    title: 'Aqros — Perfume Brand Identity & Packaging',
+    category: 'BRANDING',
+    year: '2025',
+    type: 'poster',
+    thumbnail: '/branding/aqros/cover-dieline.png',
+    description: 'An aquatic masculinity fragrance brand identity combining custom logogram & supergraphic development, 100ml bottle and folding-box packaging dielines, 3D point-of-purchase displays, and social media campaign layouts.',
+    role: 'Visual Identity & Packaging Designer',
+    tools: ['Illustrator', 'Photoshop', 'Procreate'],
+    driveUrl: 'https://drive.google.com/file/d/1aH2V3NpWBPqI9gDI_kH5K5okkUC703W-/view?usp=sharing',
+    pdfUrl: 'https://drive.google.com/file/d/1aH2V3NpWBPqI9gDI_kH5K5okkUC703W-/view',
+    additionalImages: [
+      '/branding/aqros/page-08.png',
+      '/branding/aqros/page-04.png',
+      '/branding/aqros/page-07.png',
+      '/branding/aqros/page-11.png',
+      '/branding/aqros/page-12.png',
+    ],
+    gridSpan: 'normal',
+    aspectRatio: '2000/1964',
+  },
+
+  // ─── 5. MEDIA LAYOUTING DESIGN ───
+  {
+    id: '1f8IxAzXz_uQCRXy7YH9IjgZtTG8Hqc-0',
+    title: 'Mental Health Awareness — Instagram Carousel Layout',
+    category: 'GRAPHIC DESIGN',
+    year: '2025',
+    type: 'poster',
+    thumbnail: '/posters/instagram-carousel.png',
+    description: 'A cohesive multi-slide Instagram carousel and social media layout designed for Liceria & Co., combining pastel botanical graphics, digestible infographics, and clear editorial pacing.',
+    role: 'Social Media & Layout Designer',
+    tools: ['Canva', 'Illustrator'],
+    driveUrl: 'https://drive.google.com/file/d/1f8IxAzXz_uQCRXy7YH9IjgZtTG8Hqc-0/view?usp=sharing',
+    gridSpan: 'wide',
+    aspectRatio: '16/9',
+  },
+  {
+    id: '1a_IvFMKWTjOiv7NEIbCG97_qi6IX4TIr',
+    title: 'Grow Your Mind — Mental Health Billboard Design',
+    category: 'GRAPHIC DESIGN',
+    year: '2025',
+    type: 'poster',
+    thumbnail: '/posters/mental-health-billboard.png',
+    description: 'An outdoor mental health campaign billboard pairing calming earthy tones, arched framing, and supportive self-care pillars into a high-impact public visual.',
+    role: 'Campaign & Billboard Designer',
+    tools: ['Canva', 'Illustrator'],
+    driveUrl: 'https://drive.google.com/file/d/1a_IvFMKWTjOiv7NEIbCG97_qi6IX4TIr/view?usp=sharing',
+    gridSpan: 'wide',
+    aspectRatio: '2/1',
+  },
+
+  // ─── 6. STREETWEAR T-SHIRT DESIGN (SWAPPED WITH WEBTOON) ───
+  {
+    id: '1PS6oVjI9b_-_oaOLQWORBvFoPFR59aGi',
+    title: 'Streetwear T-Shirt Design & Garment Mockup',
+    category: 'GRAPHIC DESIGN',
+    year: '2025',
+    type: 'apparel',
+    thumbnail: 'https://lh3.googleusercontent.com/d/1PS6oVjI9b_-_oaOLQWORBvFoPFR59aGi=w1000',
+    description: 'Custom streetwear graphic apparel print design presented on photorealistic garment mockups for production, retail presentation, and brand merchandise.',
+    role: 'Apparel & Graphic Designer',
+    tools: ['Illustrator', 'Photoshop'],
+    driveUrl: 'https://drive.google.com/file/d/1PS6oVjI9b_-_oaOLQWORBvFoPFR59aGi/view?usp=sharing',
+    additionalImages: [
+      'https://lh3.googleusercontent.com/d/1o8rNgmrNfFu9wt-zXApIjqOFR9znj3cY=w1000'
+    ],
+    gridSpan: 'normal',
     aspectRatio: '1/1',
   },
 
-  // ─── UI/UX DESIGN ───
-  {
-    id: 'uiux-academic-portal',
-    title: 'Academic Portal Mobile App UI/UX Design',
-    category: 'UI/UX',
-    year: '2026',
-    type: 'uiux',
-    thumbnail: '/uiux/academic-portal-thumb.jpg',
-    description: 'A student-centered academic management mobile application UI/UX design prototype featuring intuitive course tracking, personal bio profiles, academic status updates, and streamlined mobile navigation.',
-    role: 'UI/UX Designer & Mobile App Visual Strategist',
-    tools: ['Figma', 'Procreate', 'Illustrator'],
-    driveUrl: 'https://drive.google.com/drive/folders/1YShgtBZIrmfVat39FYyewGqaddb7Ym5K',
-    gridSpan: 'normal',
-    aspectRatio: '4/5',
-  },
-
-
-  // ─── DIGITAL ILLUSTRATION ───
+  // ─── 7. DIGITAL ILLUSTRATION (ALWAYS LAST) ───
   {
     id: '18pYlW092tE7JPDU1ghytlYRwB6K8avRl',
     title: 'Crebo Mascot Character Design',
@@ -329,7 +440,7 @@ export const projectsData: ProjectItem[] = [
     tools: ['Procreate', 'Photoshop'],
     driveUrl: 'https://drive.google.com/file/d/18pYlW092tE7JPDU1ghytlYRwB6K8avRl/view?usp=sharing',
     gridSpan: 'normal',
-    aspectRatio: '4/5',
+    aspectRatio: '3/4',
     additionalImages: [
       'https://lh3.googleusercontent.com/d/11sPdexslEfpt9gTDQSS8VTbDdNH_M2xp=w1000',
     ],
@@ -346,7 +457,7 @@ export const projectsData: ProjectItem[] = [
     tools: ['Procreate'],
     driveUrl: 'https://drive.google.com/file/d/11sPdexslEfpt9gTDQSS8VTbDdNH_M2xp/view?usp=sharing',
     gridSpan: 'wide',
-    aspectRatio: '16/9',
+    aspectRatio: '3/4',
   },
   {
     id: '1zst67iA6JG0MWOg1KXSPR3iHrf8P4aRp',
@@ -357,10 +468,10 @@ export const projectsData: ProjectItem[] = [
     thumbnail: 'https://lh3.googleusercontent.com/d/1zst67iA6JG0MWOg1KXSPR3iHrf8P4aRp=w1000',
     description: 'Custom illustrated product packaging combining bespoke digital artwork, decorative layout borders, and print-ready vector graphics.',
     role: 'Packaging & Digital Illustrator',
-    tools: ['Procreate','Illustrator'],
+    tools: ['Procreate', 'Illustrator'],
     driveUrl: 'https://drive.google.com/file/d/1zst67iA6JG0MWOg1KXSPR3iHrf8P4aRp/view?usp=sharing',
     gridSpan: 'normal',
-    aspectRatio: '4/5',
+    aspectRatio: '3/4',
   },
   {
     id: '1ABPX1HfH_1N_MJlA1Mmisi4z7QQwasWY',
@@ -374,7 +485,7 @@ export const projectsData: ProjectItem[] = [
     tools: ['Procreate'],
     driveUrl: 'https://drive.google.com/file/d/1ABPX1HfH_1N_MJlA1Mmisi4z7QQwasWY/view?usp=sharing',
     gridSpan: 'normal',
-    aspectRatio: '4/5',
+    aspectRatio: '2000/2829',
   },
   {
     id: '1ENMCyWYMDLae9Lo7XhAbYsCEjlb24sJD',
@@ -388,7 +499,7 @@ export const projectsData: ProjectItem[] = [
     tools: ['Procreate'],
     driveUrl: 'https://drive.google.com/file/d/1ENMCyWYMDLae9Lo7XhAbYsCEjlb24sJD/view?usp=sharing',
     gridSpan: 'normal',
-    aspectRatio: '4/5',
+    aspectRatio: '1200/1325',
   },
   {
     id: '1OVDt4GBSaQmhmULF7CjMPDi_UfBkmu_v',
@@ -402,7 +513,7 @@ export const projectsData: ProjectItem[] = [
     tools: ['Procreate'],
     driveUrl: 'https://drive.google.com/file/d/1OVDt4GBSaQmhmULF7CjMPDi_UfBkmu_v/view?usp=sharing',
     gridSpan: 'normal',
-    aspectRatio: '4/5',
+    aspectRatio: '1/1',
   },
   {
     id: '1ZMO2KQZwBfvgbMGFjVq314mvxJ8PY95z',
@@ -416,7 +527,7 @@ export const projectsData: ProjectItem[] = [
     tools: ['Procreate'],
     driveUrl: 'https://drive.google.com/file/d/1ZMO2KQZwBfvgbMGFjVq314mvxJ8PY95z/view?usp=sharing',
     gridSpan: 'normal',
-    aspectRatio: '4/5',
+    aspectRatio: '1/1',
   },
   {
     id: '1nASDEnovk3lwSV7AvYOKSi3yH_dzVm6h',
@@ -430,7 +541,7 @@ export const projectsData: ProjectItem[] = [
     tools: ['Procreate', 'Photoshop'],
     driveUrl: 'https://drive.google.com/file/d/1nASDEnovk3lwSV7AvYOKSi3yH_dzVm6h/view?usp=sharing',
     gridSpan: 'normal',
-    aspectRatio: '4/5',
+    aspectRatio: '1/1',
   },
   {
     id: '1TzLgI-HmV4Jr8AbabiuAcER8pL6lmCun',
@@ -444,6 +555,6 @@ export const projectsData: ProjectItem[] = [
     tools: ['Procreate', 'Photoshop'],
     driveUrl: 'https://drive.google.com/file/d/1TzLgI-HmV4Jr8AbabiuAcER8pL6lmCun/view?usp=sharing',
     gridSpan: 'normal',
-    aspectRatio: '4/5',
+    aspectRatio: '3/4',
   },
 ];
