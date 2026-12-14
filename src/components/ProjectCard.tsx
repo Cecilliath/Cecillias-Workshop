@@ -59,6 +59,10 @@ export const ProjectCard: React.FC<Props> = ({ project, onSelectProject, layoutV
   const mediaFitClass = isNaturalImageCard
     ? "w-full h-auto block"
     : `w-full h-full object-cover ${objectPositionClass}`;
+  const isTraveloka = project.id === "1NaHd5zr5TYA0w191-YH4AMhtM8ccXwF2";
+  const videoMediaClass = isTraveloka
+    ? `${mediaFitClass} scale-[1.06] transition-transform duration-500 ease-out group-hover:scale-[1.08]`
+    : `${mediaFitClass} transition-transform duration-500 ease-out group-hover:scale-[1.02]`;
   const frameBgClass = project.type === "webtoon" ? "bg-[#111010]" : "bg-beige/15";
 
   const handleClick = () => {
@@ -95,13 +99,13 @@ export const ProjectCard: React.FC<Props> = ({ project, onSelectProject, layoutV
               playsInline
               preload="metadata"
               onError={() => setHasError(true)}
-              className={`${mediaFitClass} transition-transform duration-500 ease-out group-hover:scale-[1.02]`}
+              className={videoMediaClass}
             />
           ) : (
             <img
               src={project.thumbnail}
               alt={project.title}
-              className={`${mediaFitClass} transition-transform duration-500 ease-out group-hover:scale-[1.02]`}
+              className={videoMediaClass}
               loading="lazy"
             />
           )
